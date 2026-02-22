@@ -1,12 +1,11 @@
 package org.example;
 
-// Клас Хеш-таблиці
 class HashTable {
 
     private Rectangle[] arr;
-    private boolean[] isDeleted; // Масив маркерів для лінивого видалення
+    private boolean[] isDeleted;
     private int size;
-    private final int PRIME = 7; // PRIME – число, менше за TABLE_SIZE
+    private final int PRIME = 7; // PRIME - число, менше за TABLE_SIZE
 
     public HashTable(int size) {
         this.arr = new Rectangle[size];
@@ -20,7 +19,6 @@ class HashTable {
         return key % size;
     }
 
-    // Друга хеш-функція для подвійного хешування
     private int hashFunc2(Rectangle rect) {
         int key = (int) rect.P;
         return PRIME - (key % PRIME);
@@ -30,7 +28,6 @@ class HashTable {
     public boolean insert(Rectangle rect) {
         int index = hashFunc(rect);
 
-        // Враховуємо маркери видалених комірок
         if (arr[index] == null || isDeleted[index]) {
             arr[index] = rect;
             isDeleted[index] = false;
@@ -43,13 +40,13 @@ class HashTable {
         return false;
     }
 
-    // Вирішення колізії (Подвійне хешування)
+    // Вирішення колізії (подвійне хешування)
     private boolean collision(int index, Rectangle rect) {
         int newInd = index;
         int hash2 = hashFunc2(rect);
 
         for (int i = 1; i < size; i++) {
-            newInd = (index + i * hash2) % size; // (hash1(key) + i * hash2(key)) % TABLE_SIZE
+            newInd = (index + i * hash2) % size;
 
             if (arr[newInd] == null || isDeleted[newInd]) {
                 arr[newInd] = rect;
@@ -62,14 +59,13 @@ class HashTable {
         return false;
     }
 
-    // Видалення за критерієм: площа менша за задану
+    // Видалення за критерієм площа менша за задану
     public void deleteByAreaCriteria(double maxArea) {
         System.out.println("\nВидалення елементів з площею менше " + maxArea);
         for (int i = 0; i < size; i++) {
             if (arr[i] != null && !isDeleted[i]) {
                 if (arr[i].S < maxArea) {
-                    // Коли ми видаляємо ключ, ми не можемо просто помістити NULL
-                    isDeleted[i] = true; // Логічне видалення
+                    isDeleted[i] = true;
                     System.out.println(
                         "Видалено з індексу " + i + ": " + arr[i].toString()
                     );
@@ -89,12 +85,12 @@ class HashTable {
             int newInd = (index + i * hash2) % size;
 
             if (arr[newInd] == null) {
-                break; // Якщо зустріли пусту комірку, елемента точно немає
+                break; // якщо зустріли пусту комірку, елемента точно немає
             }
 
             // Порівнюємо ключі (з невеликою похибкою для double)
             if (!isDeleted[newInd] && Math.abs(arr[newInd].P - key) < 0.001) {
-                isDeleted[newInd] = true; // маркуємо слот
+                isDeleted[newInd] = true;
                 System.out.println(
                     "Елемент за індексом " + newInd + " успішно видалено."
                 );

@@ -9,7 +9,6 @@ public class App {
         int tableSize = 10;
         HashTable ht = new HashTable(tableSize);
 
-        // Генеруємо та вставляємо прямокутники
         Rectangle r1 = new Rectangle();
         Rectangle r2 = new Rectangle();
         Rectangle r3 = new Rectangle();
@@ -20,15 +19,12 @@ public class App {
         ht.insert(r3);
         ht.insert(r4);
 
-        // Виводимо початковий стан
         System.out.println(ht);
 
-        // Тестуємо видалення за критерієм площі
         ht.deleteByAreaCriteria(30.0);
         System.out.println(ht);
 
-        // Тестуємо видалення за ключем
-        ht.deleteByKey(r1.P); // Видаляємо перший згенерований прямокутник
+        ht.deleteByKey(r1.P);
         System.out.println(ht);
     }
 }

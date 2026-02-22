@@ -2,7 +2,6 @@ package org.example;
 
 import java.util.Random;
 
-// Клас Прямокутник (за аналогією до класу Rhombus з презентації)
 class Rectangle {
 
     Dot A, B, C, D;
@@ -68,7 +67,6 @@ class Rectangle {
         return 2 * (sideLength(A, B) + sideLength(B, C));
     }
 
-    // Для наочності роботи програми слід форматувати дані
     @Override
     public String toString() {
         return String.format(
